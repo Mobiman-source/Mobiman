@@ -1,343 +1,137 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  
-  <!-- Primary Meta Tags -->
-  <!-- TODO: Replace with your paper title and author names -->
-  <meta name="title" content="Mobiman">
-  <!-- TODO: Write a compelling 150-160 character description of your research -->
-  <meta name="description" content="BRIEF_DESCRIPTION_OF_YOUR_RESEARCH_CONTRIBUTION_AND_FINDINGS">
-  <!-- TODO: Add 5-10 relevant keywords for your research area -->
-  <meta name="keywords" content="KEYWORD1, KEYWORD2, KEYWORD3, machine learning, computer vision, AI">
-  <!-- TODO: List all authors -->
-  <meta name="author" content="FIRST_AUTHOR_NAME, SECOND_AUTHOR_NAME">
-  <meta name="robots" content="index, follow">
-  <meta name="language" content="English">
-  
-  <!-- Open Graph / Facebook -->
+  <meta name="description" content="Mobiman uses temporal graph modeling and multi-agent reinforcement learning to manage handovers for delay-critical edge AI workloads in 5G Open RAN.">
+  <meta name="author" content="Peihao Yan, Yun Chen, Jie Lu, Qijun Wang, Huacheng Zeng">
   <meta property="og:type" content="article">
-  <!-- TODO: Replace with your institution or lab name -->
-  <meta property="og:site_name" content="INSTITUTION_OR_LAB_NAME">
-  <!-- TODO: Same as paper title above -->
-  <meta property="og:title" content="PAPER_TITLE">
-  <!-- TODO: Same as description above -->
-  <meta property="og:description" content="BRIEF_DESCRIPTION_OF_YOUR_RESEARCH_CONTRIBUTION_AND_FINDINGS">
-  <!-- TODO: Replace with your actual website URL -->
-  <meta property="og:url" content="https://YOUR_DOMAIN.com/YOUR_PROJECT_PAGE">
-  <!-- TODO: Create a 1200x630px preview image and update path -->
-  <meta property="og:image" content="https://YOUR_DOMAIN.com/static/images/social_preview.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="PAPER_TITLE - Research Preview">
-  <meta property="article:published_time" content="2024-01-01T00:00:00.000Z">
-  <meta property="article:author" content="FIRST_AUTHOR_NAME">
-  <meta property="article:section" content="Research">
-  <meta property="article:tag" content="KEYWORD1">
-  <meta property="article:tag" content="KEYWORD2">
-
-  <!-- Twitter -->
-  <meta name="twitter:card" content="summary_large_image">
-  <!-- TODO: Replace with your lab/institution Twitter handle -->
-  <meta name="twitter:site" content="@YOUR_TWITTER_HANDLE">
-  <!-- TODO: Replace with first author's Twitter handle -->
-  <meta name="twitter:creator" content="@AUTHOR_TWITTER_HANDLE">
-  <!-- TODO: Same as paper title above -->
-  <meta name="twitter:title" content="PAPER_TITLE">
-  <!-- TODO: Same as description above -->
-  <meta name="twitter:description" content="BRIEF_DESCRIPTION_OF_YOUR_RESEARCH_CONTRIBUTION_AND_FINDINGS">
-  <!-- TODO: Same as social preview image above -->
-  <meta name="twitter:image" content="https://YOUR_DOMAIN.com/static/images/social_preview.png">
-  <meta name="twitter:image:alt" content="PAPER_TITLE - Research Preview">
-
-  <!-- Academic/Research Specific -->
-  <meta name="citation_title" content="PAPER_TITLE">
-  <meta name="citation_author" content="FIRST_AUTHOR_LAST, FIRST_AUTHOR_FIRST">
-  <meta name="citation_author" content="SECOND_AUTHOR_LAST, SECOND_AUTHOR_FIRST">
-  <meta name="citation_publication_date" content="2024">
-  <meta name="citation_conference_title" content="CONFERENCE_NAME">
-  <meta name="citation_pdf_url" content="https://YOUR_DOMAIN.com/static/pdfs/paper.pdf">
-  
-  <!-- Additional SEO -->
-  <meta name="theme-color" content="#2563eb">
-  <meta name="msapplication-TileColor" content="#2563eb">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  
-  <!-- Preconnect for performance -->
+  <meta property="og:title" content="Mobiman: Mobility Management for Delay-Critical Edge AI Offloading in 5G Open RAN">
+  <meta property="og:url" content="https://mobiman-source.github.io/Mobiman/">
+  <meta property="og:image" content="https://mobiman-source.github.io/Mobiman/assets/mobiman_architecture.png">
+  <title>Mobiman: Mobility Management for Delay-Critical Edge AI Offloading in 5G Open RAN</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://ajax.googleapis.com">
-  <link rel="preconnect" href="https://documentcloud.adobe.com">
-  <link rel="preconnect" href="https://cdn.jsdelivr.net">
-
-
-  <!-- TODO: Replace with your paper title and authors -->
-  <title>Mobiman</title>
-  
-  <!-- Favicon and App Icons -->
-  <link rel="icon" type="image/x-icon" href="static/images/favicon.ico">
-  <link rel="apple-touch-icon" href="static/images/favicon.ico">
-  
-  <!-- Critical CSS - Load synchronously -->
-  <link rel="stylesheet" href="static/css/bulma.min.css">
-  <link rel="stylesheet" href="static/css/index.css?v=20260503-1">
-  
-  <!-- Non-critical CSS - Load asynchronously -->
-  <link rel="preload" href="static/css/bulma-carousel.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <link rel="preload" href="static/css/bulma-slider.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <link rel="preload" href="static/css/fontawesome.all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <link rel="preload" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  
-  <!-- Fallback for browsers that don't support preload -->
-  <noscript>
-    <link rel="stylesheet" href="static/css/bulma-carousel.min.css">
-    <link rel="stylesheet" href="static/css/bulma-slider.min.css">
-    <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
-  </noscript>
-  
-  <!-- Fonts - Optimized loading -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  
-  <!-- Defer non-critical JavaScript -->
-  <script defer src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-  <script defer src="https://documentcloud.adobe.com/view-sdk/main.js"></script>
-  <script defer src="static/js/fontawesome.all.min.js"></script>
-  <script defer src="static/js/bulma-carousel.min.js"></script>
-  <script defer src="static/js/bulma-slider.min.js"></script>
-  <script defer src="static/js/index.js"></script>
-  
-  <!-- Structured Data for Academic Papers -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "ScholarlyArticle",
-    "headline": "PAPER_TITLE",
-    "description": "BRIEF_DESCRIPTION_OF_YOUR_RESEARCH_CONTRIBUTION_AND_FINDINGS",
-    "author": [
-      {
-        "@type": "Person",
-        "name": "FIRST_AUTHOR_NAME",
-        "affiliation": {
-          "@type": "Organization",
-          "name": "INSTITUTION_NAME"
-        }
-      },
-      {
-        "@type": "Person",
-        "name": "SECOND_AUTHOR_NAME",
-        "affiliation": {
-          "@type": "Organization",
-          "name": "INSTITUTION_NAME"
-        }
-      }
-    ],
-    "datePublished": "2024-01-01",
-    "publisher": {
-      "@type": "Organization",
-      "name": "CONFERENCE_OR_JOURNAL_NAME"
-    },
-    "url": "https://YOUR_DOMAIN.com/YOUR_PROJECT_PAGE",
-    "image": "https://YOUR_DOMAIN.com/static/images/social_preview.png",
-    "keywords": ["KEYWORD1", "KEYWORD2", "KEYWORD3", "machine learning", "computer vision"],
-    "abstract": "FULL_ABSTRACT_TEXT_HERE",
-    "citation": "BIBTEX_CITATION_HERE",
-    "isAccessibleForFree": true,
-    "license": "https://creativecommons.org/licenses/by/4.0/",
-    "mainEntity": {
-      "@type": "WebPage",
-      "@id": "https://YOUR_DOMAIN.com/YOUR_PROJECT_PAGE"
-    },
-    "about": [
-      {
-        "@type": "Thing",
-        "name": "RESEARCH_AREA_1"
-      },
-      {
-        "@type": "Thing", 
-        "name": "RESEARCH_AREA_2"
-      }
-    ]
-  }
-  </script>
-  
-  <!-- Website/Organization Structured Data -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "INSTITUTION_OR_LAB_NAME",
-    "url": "https://YOUR_INSTITUTION_WEBSITE.com",
-    "logo": "https://YOUR_DOMAIN.com/static/images/favicon.ico",
-    "sameAs": [
-      "https://twitter.com/YOUR_TWITTER_HANDLE",
-      "https://github.com/YOUR_GITHUB_USERNAME"
-    ]
-  }
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+*{box-sizing:border-box}
+html{scroll-padding-top:22px}
+body{margin:0;background:#f6f8fa;color:#151e31;font:16px/1.72 Inter,Arial,sans-serif}
+main{width:min(1080px,94%);margin:clamp(20px,5vw,72px) auto}
+header,section{background:white;border:1px solid #e7eaef;border-radius:22px;padding:clamp(24px,4vw,52px);box-shadow:0 12px 36px #1728430a;margin-bottom:24px}
+header{text-align:center;padding-block:clamp(42px,5vw,74px)}
+.venue{font-size:13px;letter-spacing:.1em;color:#27568d;text-transform:uppercase;font-weight:800}
+h1,h2,p,figure{margin:0}
+h1{font-size:clamp(32px,4.4vw,56px);line-height:1.1;letter-spacing:-.055em;margin:18px auto 24px;text-wrap:balance}
+h1 span{display:block}
+.authors{font-size:17px;text-wrap:balance}
+strong{color:#255589}
+.lab,figcaption{font-size:15px;color:#596575;margin-top:6px}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:26px}
+nav a,button{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid #dde2e9;border-radius:30px;padding:10px 16px;background:white;color:inherit;font:600 14px/1.5 Inter,Arial,sans-serif;text-decoration:none;box-shadow:0 4px 12px #14274309;cursor:pointer}
+nav a:hover,button:hover{background:#eff6ff;color:#224e83;border-color:#abc2df}
+svg{width:17px;height:17px}
+.github-mark{fill:currentColor}
+h2{font-size:clamp(26px,3vw,34px);line-height:1.22;letter-spacing:-.04em}
+section p{color:#364255;margin-top:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:26px}
+figure{min-width:0;text-align:center}
+video,img{display:block;width:100%;border-radius:12px}
+#demo .grid{grid-template-columns:minmax(0,1fr);gap:32px}
+video{height:auto;background:#101724}
+figcaption{margin-top:12px;font-weight:500}
+#system>figure{margin:30px auto;max-width:870px}
+.grid img{aspect-ratio:1.55;object-fit:contain}
+#system a{display:block;cursor:zoom-in}
+#system a:hover{outline:2px solid #c5d9ee;border-radius:12px}
+.cite{display:flex;align-items:center;justify-content:space-between}
+pre{margin:22px 0 0;padding:22px;border-radius:12px;background:#f4f7fb;color:#223c60;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.7 monospace}
+footer{text-align:center}footer a{color:#29598d;font-size:14px}
+@media(max-width:740px){
+.grid{grid-template-columns:1fr}
+main{width:calc(100% - 24px);margin:14px auto}
+header,section{padding-inline:19px;margin-bottom:14px;border-radius:16px}
+h1{font-size:clamp(26px,7.3vw,38px)}
+.authors{font-size:16px}
+nav a{padding:9px 12px}
+.grid img{aspect-ratio:auto}
+pre{padding:14px;font-size:13px}
+}
+</style>
 </head>
 <body>
-
-
-  <!-- Scroll to Top Button -->
-  <button class="scroll-to-top" onclick="scrollToTop()" title="Scroll to top" aria-label="Scroll to top">
-    <i class="fas fa-chevron-up"></i>
-  </button>
-
-  
-  <main id="main-content">
-  <section class="hero">
-    <div class="hero-body">
-      <div class="container is-widescreen publication-title-container">
-        <div class="columns is-centered">
-          <div class="column has-text-centered">
-            <!-- TODO: Replace with your paper title -->
-            <h1 class="title is-1 publication-title">Mobiman: Mobility Management for Delay-Critical Edge AI Offloading in 5G Open RAN</h1>
-
-
-
-                  <div class="column has-text-centered">
-                    <div class="publication-links">
-
-
-                  <!-- TODO: Replace with your GitHub repository URL -->
-                  <span class="link-block">
-                    <a href="https://github.com/Mobiman-source/Mobiman" target="_blank"
-                    class="external-link button is-normal is-rounded is-dark">
-                    <span class="icon">
-                      <i class="fab fa-github"></i>
-                    </span>
-                    <span>Code</span>
-                  </a>
-                </span>
-
-
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-
-<!-- Teaser video-->
-<section class="hero teaser">
-  <div class="container is-fluid teaser-container">
-    <div class="hero-body">
-      <div class="teaser-video-grid" id="video-demo-section">
-        <div class="teaser-video-item">
-          <video poster="" id="tree" class="teaser-video" autoplay controls muted loop playsinline preload="metadata">
-            <source src="assets/network_platform.mp4" type="video/mp4">
-            Your browser does not support the video tag.
-          </video>
-          <h2 class="subtitle has-text-centered teaser-video-title">
-            Private 5G/6G Network Platform.
-          </h2>
-        </div>
-        <div class="teaser-video-item">
-          <video class="teaser-video" autoplay controls muted loop playsinline preload="metadata">
-            <source src="assets/vr_demo.mp4" type="video/mp4">
-            Your browser does not support the video tag.
-          </video>
-          <h2 class="subtitle has-text-centered teaser-video-title">
-            VR Evaluation Demo Video.
-          </h2>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-<!-- End teaser video -->
-
-<!-- Paper abstract -->
-<section class="section hero is-light">
-  <div class="container is-max-desktop">
-    <div class="columns is-centered has-text-centered">
-      <div class="column is-four-fifths">
-        <h2 class="title is-3">Abstract</h2>
-        <div class="content has-text-justified">
-          <!-- TODO: Replace with your paper abstract -->
-          <p> Emerging delay-critical edge AI applications, such as VR perception and real-time video analytics, impose stringent latency and reliability requirements on 5G networks. However, existing mobility management mechanisms are largely reactive and fail to adapt to dynamic network conditions, resulting in suboptimal handover decisions and degraded performance. In this paper, we present Mobiman, a 5G Open Radio Access Network (O-RAN) system that optimizes user mobility management for delay-critical edge AI offloading. The core of Mobiman is a temporal graph model that captures the spatiotemporal dynamics of the RAN across users and cells, enabling near real-time handover decisions. Building on this representation, we design a multi-agent reinforcement learning (MARL) framework with rule-based action masking and proactive resource preparation to ensure safe, stable, and efficient handovers. We implement Mobiman on a multi-cell indoor
-5G O-RAN testbed and evaluate it using diverse VR workloads. Extensive experiments show that Mobiman reduces tail latency by up to 44% and packet loss by up to 56% compared to state-of-the-art approaches.
-          </p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-<!-- End paper abstract -->
-
-
-<!-- Image carousel -->
-<section class="hero is-small">
-  <div class="hero-body">
-    <div class="container">
-      <div id="results-carousel" class="carousel results-carousel">
-       <div class="item">
-        <!-- TODO: Replace with your research result images -->
-        <img src="assets/indoor_testbed.png" alt="First research result visualization" loading="lazy"/>
-        <!-- TODO: Replace with description of this result -->
-        <h2 class="subtitle has-text-centered">
-              Indoor 5G NR O-RAN testbed
-        </h2>
-      </div>
-      <div class="item">
-        <!-- Your image here -->
-        <img src="assets/network_platform.png" alt="Second research result visualization" loading="lazy"/>
-        <h2 class="subtitle has-text-centered">
-          Private 5G/6G Network Platform.
-        </h2>
-      </div>
-        <div class="item">
-        <!-- Your image here -->
-        <img src="assets/ran_graph.png" alt="Third research result visualization" loading="lazy"/>
-        <h2 class="subtitle has-text-centered">
-          Graph representation of an RAN.
-       </h2>
-     </div>
-      <div class="item">
-        <!-- Your image here -->
-        <img src="assets/mobiman_architecture.png" alt="Third research result visualization" loading="lazy"/>
-        <h2 class="subtitle has-text-centered">
-          The architecture of Mobiman.
-       </h2>
-     </div>
-        <div class="item">
-        <!-- Your image here -->
-        <img src="assets/message_passing.png" alt="Second research result visualization" loading="lazy"/>
-        <h2 class="subtitle has-text-centered">
-          Temporal graph modeling and message passing in Mobiman.
-        </h2>
-      </div>
-     <div class="item">
-      <!-- Your image here -->
-      <img src="assets/resource_reservation.png" alt="Fourth research result visualization" loading="lazy"/>
-      <h2 class="subtitle has-text-centered">
-         Proactive resource reservation at the target cell.
-      </h2>
-    </div>
-    <div class="item">
-      <img src="assets/action_masking.png" alt="Fifth research result visualization" loading="lazy"/>
-      <h2 class="subtitle has-text-centered">
-         Illustration of handover decision-making process under action masking.
-      </h2>
-    </div>
-  </div>
-</div>
+<main id="top">
+<header>
+<p class="venue">IEEE INFOCOM · 2027</p>
+<h1>Mobiman: Mobility Management for Delay-Critical Edge AI Offloading in 5G Open RAN</h1>
+<p class="authors"><strong>Peihao Yan</strong>, Yun Chen, Jie Lu, Qijun Wang, Huacheng Zeng</p>
+<p class="lab">INSS Lab, Michigan State University</p>
+<nav aria-label="Project resources">
+<a href="https://arxiv.org/abs/2604.24501"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 2h9l5 5v15H5z M14 2v6h5 M8 12h8 M8 16h6"/></svg>Paper</a>
+<a href="https://github.com/Mobiman-source/Mobiman"><svg class="github-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .7A11.5 11.5 0 0 0 8.36 23.1c.58.1.79-.25.79-.56v-2.2c-3.22.7-3.9-1.37-3.9-1.37-.52-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.17.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.38.97.1-.75.4-1.27.74-1.56-2.57-.3-5.27-1.29-5.27-5.7 0-1.26.45-2.3 1.2-3.1-.12-.3-.52-1.47.11-3.06 0 0 .98-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.77.11 3.06.75.8 1.2 1.84 1.2 3.1 0 4.43-2.7 5.4-5.28 5.69.42.36.79 1.07.79 2.16v3.2c0 .31.2.67.8.56A11.5 11.5 0 0 0 12 .7Z"/></svg>Code</a>
+<a href="#demo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h20v14H2z M10 9l5 3-5 3z"/></svg>Demos</a>
+<a href="#system"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h18v7H3z M3 14h7v7H3z M14 14h7v7h-7z"/></svg>System</a>
+<a href="#citation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h6v7l-4 5H4l3-6H4z M14 6h6v7l-4 5h-2l3-6h-3z"/></svg>BibTeX</a>
+</nav>
+</header>
+<section id="demo">
+<h2>Testbed and VR Demos</h2>
+<p>The first video introduces our private 5G/6G network. The second shows how we evaluate Mobiman with a virtual reality workload.</p>
+<div class="grid">
+<figure><video autoplay controls muted loop playsinline preload="metadata" aria-label="Private 5G/6G network platform"><source src="assets/network_platform.mp4" type="video/mp4"></video><figcaption>Private 5G/6G network platform</figcaption></figure>
+<figure><video autoplay controls muted loop playsinline preload="metadata" aria-label="VR evaluation demo"><source src="assets/vr_demo.mp4" type="video/mp4"></video><figcaption>VR evaluation demo</figcaption></figure>
 </div>
 </section>
-<!-- End image carousel -->
-
-
-
-<!-- Statcounter tracking code -->
-  
-<!-- You can add a tracker to track page visits by creating an account at statcounter.com -->
-
-    <!-- End of Statcounter Code -->
-
-  </body>
-  </html>
+<section id="abstract">
+<h2>Abstract</h2>
+<p>Emerging delay-critical edge AI applications, such as VR perception and real-time video analytics, impose stringent latency and reliability requirements on 5G networks. However, existing mobility management mechanisms are largely reactive and fail to adapt to dynamic network conditions, resulting in suboptimal handover decisions and degraded performance. </p>
+<p>In this paper, we present Mobiman, a 5G Open Radio Access Network (O-RAN) system that optimizes user mobility management for delay-critical edge AI offloading. The core of Mobiman is a temporal graph model that captures the spatiotemporal dynamics of the RAN across users and cells, enabling near real-time handover decisions. Building on this representation, we design a multi-agent reinforcement learning (MARL) framework with rule-based action masking and proactive resource preparation to ensure safe, stable, and efficient handovers. </p>
+<p>We implement Mobiman on a multi-cell indoor 5G O-RAN testbed and evaluate it using diverse VR workloads. Extensive experiments show that Mobiman reduces tail latency by up to 44% and packet loss by up to 56% compared to state-of-the-art approaches.</p>
+</section>
+<section id="system">
+<h2>System Architecture</h2>
+<figure><a href="assets/mobiman_architecture.png"><img loading="lazy" src="assets/mobiman_architecture.png" alt="Mobiman architecture"></a><figcaption>Mobiman architecture</figcaption></figure>
+<figure><a href="assets/ran_graph.png"><img loading="lazy" src="assets/ran_graph.png" alt="Graph representation of the radio access network"></a><figcaption>Graph representation of the radio access network</figcaption></figure>
+<figure><a href="assets/message_passing.png"><img loading="lazy" src="assets/message_passing.png" alt="Temporal graph modeling and message passing in Mobiman"></a><figcaption>Temporal graph modeling and message passing in Mobiman</figcaption></figure>
+<h2>Handover Decisions</h2>
+<figure><a href="assets/resource_reservation.png"><img loading="lazy" src="assets/resource_reservation.png" alt="Proactive resource reservation at the target cell"></a><figcaption>Proactive resource reservation at the target cell</figcaption></figure>
+<figure><a href="assets/action_masking.png"><img loading="lazy" src="assets/action_masking.png" alt="Handover decisions with action masking"></a><figcaption>Handover decisions with action masking</figcaption></figure>
+<h2>Experimental Setup</h2>
+<div class="grid">
+<figure><a href="assets/indoor_testbed.png"><img loading="lazy" src="assets/indoor_testbed.png" alt="Indoor 5G NR O-RAN testbed"></a><figcaption>Indoor 5G NR O-RAN testbed</figcaption></figure>
+<figure><a href="assets/network_platform.png"><img loading="lazy" src="assets/network_platform.png" alt="Private 5G/6G network platform"></a><figcaption>Private 5G/6G network platform</figcaption></figure>
+</div>
+</section>
+<section id="citation">
+<div class="cite"><h2>BibTeX</h2><button type="button" hidden style="display:none">Copy</button></div>
+<pre><code>@misc{yan2026mobiman,
+  title = {Mobility Management for Delay-Critical Edge {AI} Offloading in {5G Open RAN}},
+  author = {Yan, Peihao and Chen, Yun and Lu, Jie and Wang, Qijun and Zeng, Huacheng},
+  year = {2026},
+  eprint = {2604.24501},
+  archivePrefix = {arXiv},
+  url = {https://arxiv.org/abs/2604.24501}
+}</code></pre>
+</section>
+<footer><a href="#top">Back to top ↑</a></footer>
+</main>
+<script>
+const button = document.querySelector('button');
+const citation = document.querySelector('code');
+if (navigator.clipboard) {
+  button.hidden = false;
+  button.style.display = 'inline-flex';
+  button.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(citation.textContent);
+      button.textContent = 'Copied';
+    } catch {
+      window.getSelection().selectAllChildren(citation);
+      button.textContent = 'Text selected';
+    }
+    setTimeout(() => button.textContent = 'Copy', 2000);
+  };
+}
+</script>
+</body>
+</html>
